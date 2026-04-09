@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarkHUB — Маркетинг на европейском рынке</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;700;900&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F4EF;
+    --ink: #0D0D0D;
+    --acid: #C6F135;
+    --muted: #8A8A82;
+    --border: #D8D7CF;
+    --white: #FAFAF7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Onest', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor.big {
+    width: 48px; height: 48px;
+    background: var(--acid);
+    mix-blend-mode: multiply;
+  }
+
+  /* HEADER */
+  header {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: padding 0.3s ease, border-color 0.3s ease;
+  }
+  header.scrolled {
+    padding: 12px 48px;
+    border-bottom-color: var(--border);
+  }
+  .logo {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .logo span { color: var(--acid); }
+  nav { display: flex; gap: 32px; align-items: center; }
+  nav a {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--ink);
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    text-transform: uppercase;
+  }
+  nav a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--bg) !important;
+    opacity: 1 !important;
+    padding: 10px 20px;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .nav-cta:hover { background: var(--acid); color: var(--ink) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 160px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 320px; height: 320px;
+    background: var(--acid);
+    border-radius: 50%;
+    opacity: 0.18;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  .hero-left { grid-column: 1 / 3; }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.5s 0.1s forwards;
+  }
+  .hero-headline {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 8vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 0;
+  }
+  .hero-headline .line {
+    display: block;
+    overflow: hidden;
+  }
+  .hero-headline .line span {
+    display: block;
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  .hero-headline .line:nth-child(1) span { animation: slideUp 0.6s 0.2s cubic-bezier(0.16,1,0.3,1) forwards; }
+  .hero-headline .line:nth-child(2) span { animation: slideUp 0.6s 0.35s cubic-bezier(0.16,1,0.3,1) forwards; }
+  .hero-headline .line:nth-child(3) span { animation: slideUp 0.6s 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+  .hero-headline .accent { color: var(--acid); -webkit-text-stroke: 0; }
+
+  .hero-sub-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 72px;
+    align-items: end;
+  }
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #3a3a36;
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex; flex-direction: column; gap: 14px; align-items: flex-end;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.85s forwards;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--bg);
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    padding: 18px 36px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--acid);
+    transform: translateX(-101%);
+    transition: transform 0.25s cubic-bezier(0.16,1,0.3,1);
+    z-index: 0;
+  }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { color: var(--ink); }
+  .btn-primary:hover span { color: var(--ink); }
+
+  .btn-ghost {
+    display: inline-block;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-family: 'Onest', sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    padding: 16px 32px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--bg); }
+
+  .hero-meta {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .hero-meta strong { color: var(--ink); }
+
+  /* MARQUEE */
+  .marquee-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 0;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .marquee-inner {
+    display: flex;
+    gap: 0;
+    white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acid);
+    padding: 0 40px;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    color: rgba(198,241,53,0.3);
+    padding: 0;
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 120px 48px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 64px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+  }
+  .section-heading {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 4vw, 56px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+  }
+
+  /* FOR WHOM */
+  .for-whom { background: var(--bg); }
+  .for-whom-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .for-whom-left .section-heading { margin-bottom: 0; }
+  .for-whom-cards { display: flex; flex-direction: column; gap: 0; }
+  .fw-card {
+    border-top: 1px solid var(--border);
+    padding: 36px 0;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    align-items: start;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .fw-card::before {
+    content: '';
+    position: absolute;
+    left: -48px; right: -48px; top: 0; bottom: 0;
+    background: var(--acid);
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: -1;
+  }
+  .fw-card:hover::before { opacity: 0.08; }
+  .fw-card-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    padding-top: 4px;
+  }
+  .fw-card-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .fw-card-body {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #3a3a36;
+  }
+
+  /* BENEFITS */
+  .benefits { background: var(--ink); color: var(--white); }
+  .benefits .section-label { color: rgba(255,255,255,0.35); }
+  .benefits .section-label::after { background: rgba(255,255,255,0.1); }
+  .benefits .section-heading { color: var(--white); }
+  .benefits-intro {
+    font-size: 18px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.55);
+    max-width: 600px;
+    margin-bottom: 72px;
+  }
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .benefit-item {
+    background: var(--ink);
+    padding: 40px 36px;
+    transition: background 0.2s;
+  }
+  .benefit-item:hover { background: #1a1a17; }
+  .benefit-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--acid);
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+  .benefit-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .benefit-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* SCHEDULE */
+  .schedule { background: var(--bg); }
+  .schedule-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    margin-bottom: 48px;
+  }
+  .schedule-note {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .schedule-list { display: flex; flex-direction: column; gap: 0; }
+  .event-row {
+    display: grid;
+    grid-template-columns: 240px 160px 1fr;
+    gap: 40px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    align-items: start;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .event-row::before {
+    content: '';
+    position: absolute;
+    left: -48px; right: -48px; top: 0; bottom: 0;
+    background: var(--acid);
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: -1;
+  }
+  .event-row:hover::before { opacity: 0.15; }
+  .event-date {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+  .event-date span {
+    display: block;
+    font-family: 'Onest', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0;
+  }
+  .event-type {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    height: fit-content;
+  }
+  .event-type.online { border-color: var(--acid); color: var(--ink); background: rgba(198,241,53,0.15); }
+  .event-type.offline { border-color: var(--ink); color: var(--ink); }
+  .event-content .event-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .event-content .event-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .schedule-footnote {
+    margin-top: 48px;
+    padding: 28px 32px;
+    border-left: 3px solid var(--acid);
+    background: rgba(198,241,53,0.06);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3a3a36;
+  }
+
+  /* ARCHIVE */
+  .archive { background: #EEEEE8; }
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .archive-card {
+    background: var(--bg);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .archive-card:hover { transform: translateY(-3px); }
+  .archive-card::after {
+    content: '→';
+    position: absolute;
+    bottom: 32px; right: 32px;
+    font-size: 20px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .archive-card:hover::after { opacity: 1; transform: translateX(0); }
+  .archive-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .archive-title {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .archive-body {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5a5a52;
+  }
+  .archive-body ul {
+    padding-left: 0;
+    list-style: none;
+    margin-top: 8px;
+  }
+  .archive-body ul li {
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    font-size: 13px;
+  }
+  .archive-body ul li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--acid);
+    font-weight: 700;
+  }
+  .archive-card.featured {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .archive-card.featured .archive-tag { color: rgba(255,255,255,0.35); }
+  .archive-card.featured .archive-title { color: var(--white); }
+  .archive-card.featured .archive-body { color: rgba(255,255,255,0.5); }
+  .archive-card.featured .archive-body ul li::before { color: var(--acid); }
+
+  /* REVIEWS */
+  .reviews { background: var(--bg); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+  .review-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    aspect-ratio: 16/10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .review-card::before {
+    content: '▶';
+    font-size: 32px;
+    color: var(--border);
+  }
+  .review-card-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+  }
+
+  /* PRICING */
+  .pricing { background: var(--ink); color: var(--white); }
+  .pricing .section-label { color: rgba(255,255,255,0.35); }
+  .pricing .section-label::after { background: rgba(255,255,255,0.1); }
+  .pricing .section-heading { color: var(--white); }
+  .pricing-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    align-items: start;
+    margin-top: 64px;
+  }
+  .price-tag {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    margin-bottom: 4px;
+    color: var(--acid);
+  }
+  .price-period {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .price-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .price-list li {
+    padding: 14px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .price-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--acid);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .pricing-cta { display: flex; flex-direction: column; gap: 20px; justify-content: flex-end; }
+  .pricing-cta .btn-primary { width: 100%; text-align: center; font-size: 14px; padding: 22px 40px; }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: var(--acid);
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 80px;
+    align-items: center;
+  }
+  .final-cta-heading {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 4vw, 52px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .final-cta-sub {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(13,13,13,0.65);
+    margin-top: 16px;
+    max-width: 520px;
+  }
+  .final-cta .btn-primary {
+    background: var(--ink);
+    color: var(--acid);
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 22px 40px;
+  }
+  .final-cta .btn-primary::after { background: #1a1a17; }
+  .final-cta .btn-primary:hover { color: var(--acid); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    padding: 64px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .footer-about .logo { color: var(--white); margin-bottom: 20px; display: block; }
+  .footer-about p {
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 460px;
+  }
+  .footer-contact { display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+  .footer-contact a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .footer-contact a:hover { color: var(--acid); }
+  .footer-contact a .icon {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .footer-bottom {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 20px 48px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* KEYFRAMES */
+  @keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header { padding: 18px 24px; }
+    nav { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 120px 24px 60px; grid-template-columns: 1fr; }
+    .hero-left { grid-column: 1; }
+    .hero-sub-row { grid-template-columns: 1fr; }
+    .hero-actions { align-items: flex-start; }
+    .for-whom-grid { grid-template-columns: 1fr; gap: 40px; }
+    .fw-card { grid-template-columns: 1fr; gap: 8px; }
+    .benefits-grid { grid-template-columns: 1fr; }
+    .event-row { grid-template-columns: 1fr; gap: 12px; }
+    .archive-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .pricing-layout { grid-template-columns: 1fr; gap: 48px; }
+    .final-cta { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#" class="logo">Mark<span>HUB</span></a>
+  <nav>
+    <a href="#for-whom">Для кого</a>
+    <a href="#benefits">Что внутри</a>
+    <a href="#schedule">Расписание</a>
+    <a href="#pricing">Цена</a>
+    <a href="#join" class="nav-cta">Вступить</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <p class="hero-label">Закрытая профессиональная среда</p>
+    <h1 class="hero-headline">
+      <span class="line"><span>Маркетинг</span></span>
+      <span class="line"><span>на европейском</span></span>
+      <span class="line"><span class="accent">рынке</span></span>
+    </h1>
+    <div class="hero-sub-row">
+      <p class="hero-sub">MarkHUB — закрытая платформа для маркетологов и предпринимателей, которые хотят работать с европейскими клиентами, понимать особенности рынка, развиваться в сильной профессиональной среде.</p>
+      <div class="hero-actions">
+        <a href="#join" class="btn-primary"><span>Вступить в MarkHUB →</span></a>
+        <a href="#schedule" class="btn-ghost">Расписание марта–апреля</a>
+        <p class="hero-meta"><strong>13 €</strong> в месяц · Мероприятия каждую неделю</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Европейский рынок</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Нетворкинг</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Вебинары каждую неделю</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Мастермайнды</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">13 € в месяц</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">База знаний</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Pitch Nights</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Офлайн-встречи</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Европейский рынок</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Нетворкинг</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Вебинары каждую неделю</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Мастермайнды</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">13 € в месяц</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">База знаний</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Pitch Nights</span>
+    <span class="marquee-item marquee-dot">·</span>
+    <span class="marquee-item">Офлайн-встречи</span>
+    <span class="marquee-item marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- FOR WHOM -->
+<section class="for-whom" id="for-whom">
+  <div class="section-label">Для кого</div>
+  <div class="for-whom-grid">
+    <div class="for-whom-left">
+      <h2 class="section-heading reveal">Ты уже знаешь, что хочешь в Европу</h2>
+    </div>
+    <div class="for-whom-cards">
+      <div class="fw-card reveal">
+        <div class="fw-card-num">01 / Маркетолог</div>
+        <div>
+          <div class="fw-card-title">Ты маркетолог</div>
+          <div class="fw-card-body">Стратег, SMM, таргетолог, контентщик — хочешь находить заказчиков из Европы и понимать, как здесь работает рынок.</div>
+        </div>
+      </div>
+      <div class="fw-card reveal reveal-delay-1">
+        <div class="fw-card-num">02 / Предприниматель</div>
+        <div>
+          <div class="fw-card-title">Ты предприниматель</div>
+          <div class="fw-card-body">Запускаешь или масштабируешь бизнес на европейскую аудиторию и хочешь делать это без впустую потраченных бюджетов.</div>
+        </div>
+      </div>
+      <div class="fw-card reveal reveal-delay-2">
+        <div class="fw-card-num">03 / Фрилансер</div>
+        <div>
+          <div class="fw-card-title">Ты фрилансер</div>
+          <div class="fw-card-body">Хочешь выходить на европейских клиентов, понимать их ожидания и продавать себя дороже — и иметь среду, где можно получить совет от коллег.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+  <div class="section-label">Что ты получаешь</div>
+  <h2 class="section-heading reveal">Что ты получаешь<br>в MarkHUB</h2>
+  <p class="benefits-intro reveal reveal-delay-1">MarkHUB — это место, где маркетинг рассматривается как реальный инструмент роста.</p>
+  <div class="benefits-grid">
+    <div class="benefit-item reveal">
+      <div class="benefit-num">01</div>
+      <div class="benefit-title">Понимание европейского рынка</div>
+      <div class="benefit-body">Особенности продаж, коммуникации и продвижения в разных странах ЕС.</div>
+    </div>
+    <div class="benefit-item reveal reveal-delay-1">
+      <div class="benefit-num">02</div>
+      <div class="benefit-title">Обратная связь по твоим задачам</div>
+      <div class="benefit-body">Мастермайнды и разборы ситуаций — приноси свои вопросы и получай ответы от практиков.</div>
+    </div>
+    <div class="benefit-item reveal reveal-delay-2">
+      <div class="benefit-num">03</div>
+      <div class="benefit-title">Среда и нетворкинг</div>
+      <div class="benefit-body">Люди с похожим опытом и целями. Здесь находят партнёров, заказчиков и профессиональный рост.</div>
+    </div>
+    <div class="benefit-item reveal reveal-delay-3">
+      <div class="benefit-num">04</div>
+      <div class="benefit-title">База знаний с первого дня</div>
+      <div class="benefit-body">Записи вебинаров, разборы кейсов, гайды и презентации доступны сразу после вступления.</div>
+    </div>
+    <div class="benefit-item reveal reveal-delay-4">
+      <div class="benefit-num">05</div>
+      <div class="benefit-title">Регулярный ритм и живые форматы</div>
+      <div class="benefit-body">Вебинары, Pitch Nights, брейнштормы, офлайн-встречи. Каждый месяц — насыщенная программа.</div>
+    </div>
+    <div class="benefit-item reveal" style="display:flex;align-items:center;justify-content:center;border:2px dashed rgba(198,241,53,0.2);">
+      <div style="text-align:center;">
+        <div style="font-family:'Unbounded',sans-serif;font-size:40px;font-weight:900;color:var(--acid);line-height:1;">13€</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;margin-top:8px;">в месяц</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="section-label">Программа</div>
+  <div class="schedule-header">
+    <h2 class="section-heading reveal">Расписание<br>Март 2026</h2>
+    <span class="schedule-note reveal">Все события включены в подписку</span>
+  </div>
+  <div class="schedule-list">
+    <div class="event-row reveal">
+      <div class="event-date">4 марта, ср<span>17:00–19:00</span></div>
+      <span class="event-type online">Встреча с гостем</span>
+      <div class="event-content">
+        <div class="event-title">PR как инструмент продаж</div>
+        <div class="event-sub">Александр Доброер о роли PR в маркетинге, работе с возражениями клиентов и коммуникациях на локальных рынках.</div>
+      </div>
+    </div>
+    <div class="event-row reveal reveal-delay-1">
+      <div class="event-date">14 марта, сб<span>11:00–13:00</span></div>
+      <span class="event-type online">Вебинар</span>
+      <div class="event-content">
+        <div class="event-title">Гибкая продуктивность</div>
+        <div class="event-sub">Анна Кононова о том, как двигаться к целям, не выгорая и не живя в режиме «ещё чуть-чуть потерпеть».</div>
+      </div>
+    </div>
+    <div class="event-row reveal reveal-delay-2">
+      <div class="event-date">19 марта, чт<span>17:00–19:00</span></div>
+      <span class="event-type online">Мастермайнд</span>
+      <div class="event-content">
+        <div class="event-title">Разбор твоих ситуаций</div>
+        <div class="event-sub">Мастермайнд с Полиной Шкаленковой. Приноси вопросы — обсуждаем спокойно и по существу.</div>
+      </div>
+    </div>
+    <div class="event-row reveal reveal-delay-3">
+      <div class="event-date">26 марта, чт<span>17:00–19:00</span></div>
+      <span class="event-type offline">Офлайн</span>
+      <div class="event-content">
+        <div class="event-title">Как придумывать идеи для проектов</div>
+        <div class="event-sub">Брейнштормим с Полиной Шкаленковой. Живое обсуждение, совместная генерация идей, практическая работа.</div>
+      </div>
+    </div>
+  </div>
+  <div class="schedule-footnote reveal">
+    Участники клуба могут предлагать свои темы и выступать. Каждый месяц мы проводим дополнительные форматы для активации творческого мышления.
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="archive" id="archive">
+  <div class="section-label">База знаний</div>
+  <h2 class="section-heading reveal">Доступно сразу<br>после вступления</h2>
+  <div class="archive-grid">
+    <div class="archive-card reveal">
+      <div class="archive-tag">Мастермайнды</div>
+      <div class="archive-title">Разборы реальных проектов</div>
+      <div class="archive-body">
+        Живое обсуждение конкретных бизнес-ситуаций. Уже в записи:
+        <ul>
+          <li>Косметологическая клиника: выход на премиум-аудиторию Германии</li>
+          <li>B2B-продажи медоборудования: как маркетологу зайти в компанию</li>
+          <li>ИИ + Telegram: воронки продаж и работа с возражениями</li>
+          <li>Таргет: как повышать доходимость лидов до сделки</li>
+          <li>Автошины и диски: воронки без каталога на сайте</li>
+        </ul>
+      </div>
+    </div>
+    <div class="archive-card featured reveal reveal-delay-1">
+      <div class="archive-tag">Вебинар · 3 часа</div>
+      <div class="archive-title">Универсальные воронки через таргетированную рекламу</div>
+      <div class="archive-body">Воронки продаж, продуктовая матрица, реальные кейсы по нишам. Спикер — основатель агентства с рекламными бюджетами более 2 млн $ в год.</div>
+    </div>
+    <div class="archive-card reveal reveal-delay-2">
+      <div class="archive-tag">Запись · Степан Лаппо</div>
+      <div class="archive-title">Продажи через контент</div>
+      <div class="archive-body">
+        <ul>
+          <li>Контент-стратегия для риэлтора в Праге и школы маникюра</li>
+          <li>Как создать вирусный ролик</li>
+          <li>Что делать, если ролик залетел — как усилить результат</li>
+        </ul>
+      </div>
+    </div>
+    <div class="archive-card reveal reveal-delay-3">
+      <div class="archive-tag">Гайд + Запись</div>
+      <div class="archive-title">Тренды маркетинга 2026 · Работа с клиентом</div>
+      <div class="archive-body">
+        Анна Кононова — ключевые тренды с примерами для малого и среднего бизнеса.<br><br>
+        Гайд: от диагностики до продажи — пошаговый материал о том, как сформировать предложение и почему «клиентов нет» часто означает другое.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-label">Отзывы</div>
+  <h2 class="section-heading reveal">Что говорят<br>в клубе</h2>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-card-label">Отрывок из вебинара · Февраль 2026</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-card-label">Отрывок из вебинара · Январь 2026</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-card-label">Отрывок из мастермайнда · Март 2026</div>
+    </div>
+    <div class="review-card reveal reveal-delay-3">
+      <div class="review-card-label">Отрывок из встречи · Февраль 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-label">Цена</div>
+  <h2 class="section-heading reveal">Одна подписка —<br>всё включено</h2>
+  <div class="pricing-layout">
+    <div>
+      <div class="price-tag reveal">13€</div>
+      <div class="price-period reveal">в месяц · онлайн и офлайн</div>
+      <ul class="price-list">
+        <li class="reveal">Еженедельные вебинары и разборы</li>
+        <li class="reveal reveal-delay-1">Мастермайнды с кейсами участников</li>
+        <li class="reveal reveal-delay-2">Pitch Nights и специальные форматы</li>
+        <li class="reveal reveal-delay-3">Офлайн-встречи и брейнштормы</li>
+        <li class="reveal reveal-delay-4">Доступ к закрытому сообществу</li>
+        <li class="reveal">Записи всех встреч и база знаний</li>
+        <li class="reveal reveal-delay-1">Гайды, кейсы и статьи по европейским рынкам</li>
+      </ul>
+    </div>
+    <div class="pricing-cta reveal">
+      <a href="#join" class="btn-primary"><span>Вступить в MarkHUB →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta" id="join">
+  <div>
+    <h2 class="final-cta-heading reveal">Готов работать<br>на европейский рынок?</h2>
+    <p class="final-cta-sub reveal reveal-delay-1">Вступай в MarkHUB и в первый же день получи доступ к архиву встреч, кейсам и живому профессиональному сообществу.</p>
+  </div>
+  <div class="reveal reveal-delay-2">
+    <a href="https://wa.me/420775561206" class="btn-primary"><span>Вступить за 13 € →</span></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-about">
+    <a href="#" class="logo">Mark<span style="color:var(--acid)">HUB</span></a>
+    <p>MarkHUB создан IRKM (Институтом реквалификационных курсов маркетинга в Праге). Мы обучаем маркетологов для европейского рынка с официальным дипломом, признанным Министерством образования Чехии. Спикеры и эксперты MarkHUB — практики, которые знают европейский рынок изнутри.</p>
+  </div>
+  <div class="footer-contact">
+    <a href="https://wa.me/420775561206">
+      <span class="icon">📱</span>
+      WhatsApp +420 775 561 206
+    </a>
+    <a href="https://t.me/irkm_cz">
+      <span class="icon">✈️</span>
+      Telegram @irkm_cz
+    </a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 MarkHUB · IRKM Praha</span>
+  <span>Маркетинг на европейском рынке</span>
+</div>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animCursor() {
+    cx += (mx - cx) * 0.18;
+    cy += (my - cy) * 0.18;
+    cursor.style.left = cx + 'px';
+    cursor.style.top = cy + 'px';
+    requestAnimationFrame(animCursor);
+  }
+  animCursor();
+  document.querySelectorAll('a, button, .fw-card, .event-row, .archive-card, .benefit-item').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // HEADER SCROLL
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
